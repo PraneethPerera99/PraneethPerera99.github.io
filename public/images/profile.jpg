@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <clipPath id="circle">
+      <circle cx="200" cy="200" r="200"/>
+    </clipPath>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- Subtle circuit grid decoration -->
+  <g opacity="0.15" stroke="#0d9488" stroke-width="1">
+    <line x1="0" y1="100" x2="400" y2="100"/>
+    <line x1="0" y1="200" x2="400" y2="200"/>
+    <line x1="0" y1="300" x2="400" y2="300"/>
+    <line x1="100" y1="0" x2="100" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="400"/>
+    <line x1="300" y1="0" x2="300" y2="400"/>
+  </g>
+  <!-- Person silhouette -->
+  <circle cx="200" cy="155" r="65" fill="#334155"/>
+  <ellipse cx="200" cy="330" rx="110" ry="90" fill="#334155"/>
+  <!-- Teal ring accent -->
+  <circle cx="200" cy="155" r="72" fill="none" stroke="url(#accent)" stroke-width="3" opacity="0.6"/>
+  <!-- Initials -->
+  <text x="200" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#2dd4bf" opacity="0.9">PP</text>
+</svg>

@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const sorted = allProjects.sort((a, b) => b.data.year - a.data.year);
+
+// Collect all unique tags
+const allTags = [...new Set(sorted.flatMap(p => p.data.tags))].sort();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Research projects by Praneeth Perera on electrical stimulation, haptics, and digital fabrication."
+>
+  <div class="container-content section">
+    <SectionHeading
+      title="Projects"
+      subtitle="Research on electrical stimulation interfaces, wearable haptics, and interactive fabrication."
+    />
+
+    <!-- Tag filter bar -->
+    <div
+      id="tag-filter"
+      class="flex flex-wrap gap-2 mb-10"
+      role="group"
+      aria-label="Filter projects by tag"
+    >
+      <button
+        data-tag="all"
+        class="tag-btn px-3 py-1 rounded-full text-xs font-medium border transition-all duration-150
+               bg-teal-600 border-teal-600 text-white"
+        aria-pressed="true"
+      >
+        All
+      </button>
+      {allTags.map(tag => (
+        <button
+          data-tag={tag}
+          class="tag-btn px-3 py-1 rounded-full text-xs font-medium border transition-all duration-150
+                 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400
+                 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
+          aria-pressed="false"
+        >
+          {tag}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects grid -->
+    <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sorted.map(project => (
+        <div
+          data-tags={JSON.stringify(project.data.tags)}
+          class="project-item"
+        >
+          <ProjectCard
+            slug={project.slug}
+            title={project.data.title}
+            description={project.data.description}
+            year={project.data.year}
+            teaser={project.data.teaser}
+            venue={project.data.venue}
+            venueShort={project.data.venueShort}
+            authors={project.data.authors}
+            tags={project.data.tags}
+            links={project.data.links}
+            featured={project.data.featured}
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- Empty state -->
+    <p
+      id="no-results"
+      class="hidden text-center text-slate-400 dark:text-slate-500 py-16 text-sm"
+    >
+      No projects match the selected tag.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const filterBar = document.getElementById('tag-filter');
+  const items     = document.querySelectorAll<HTMLElement>('.project-item');
+  const noResults = document.getElementById('no-results');
+
+  filterBar?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.tag-btn');
+    if (!btn) return;
+
+    const selected = btn.dataset.tag ?? 'all';
+
+    // Update button states
+    filterBar.querySelectorAll<HTMLButtonElement>('.tag-btn').forEach(b => {
+      const active = b.dataset.tag === selected;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('bg-teal-600',     active);
+      b.classList.toggle('border-teal-600', active);
+      b.classList.toggle('text-white',      active);
+      b.classList.toggle('border-slate-300', !active);
+      b.classList.toggle('dark:border-slate-600', !active);
+      b.classList.toggle('text-slate-600',  !active);
+      b.classList.toggle('dark:text-slate-400', !active);
+    });
+
+    // Filter cards
+    let visible = 0;
+    items.forEach(item => {
+      const tags: string[] = JSON.parse(item.dataset.tags ?? '[]');
+      const show = selected === 'all' || tags.includes(selected);
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    noResults?.classList.toggle('hidden', visible > 0);
+  });
+</script>

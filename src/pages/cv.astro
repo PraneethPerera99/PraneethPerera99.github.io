@@ -1,0 +1,172 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import Badge from '@components/Badge.astro';
+import { cvData } from '@data/cv';
+---
+
+<BaseLayout
+  title="CV"
+  description="Curriculum vitae of Praneeth Perera — HCI researcher specialising in electrical stimulation and digital fabrication."
+>
+  <div class="container-content section">
+    <!-- Header row -->
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-12">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          Curriculum Vitae
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-1 text-sm">
+          Last updated June 2026 &mdash;
+          <a href="/publications" class="text-teal-600 dark:text-teal-400 hover:underline">Full publication list</a>
+        </p>
+      </div>
+
+      <a
+        href="/cv.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+               bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400
+               text-white text-sm font-semibold transition-colors shadow-sm shrink-0"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PDF
+      </a>
+    </div>
+
+    <div class="max-w-3xl space-y-14">
+
+      <!-- ── Education ──────────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Education" as="h2" />
+        <div class="space-y-6">
+          {cvData.education.map(edu => (
+            <div class="flex gap-6">
+              <div class="shrink-0 text-right w-20">
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                  {edu.start}–{edu.end}
+                </span>
+              </div>
+              <div class="flex-1 pb-6 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <p class="font-semibold text-slate-900 dark:text-slate-100">{edu.degree}</p>
+                <p class="text-sm text-teal-600 dark:text-teal-400">{edu.institution} &middot; {edu.location}</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5" set:html={edu.note} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ── Research Experience ─────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Research Experience" as="h2" />
+        <div class="space-y-6">
+          {cvData.experience.map(exp => (
+            <div class="flex gap-6">
+              <div class="shrink-0 text-right w-20">
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                  {exp.start}–{exp.end}
+                </span>
+              </div>
+              <div class="flex-1 pb-6 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <p class="font-semibold text-slate-900 dark:text-slate-100">{exp.role}</p>
+                <p class="text-sm text-teal-600 dark:text-teal-400">{exp.organisation}</p>
+                <ul class="mt-2 space-y-1">
+                  {exp.bullets.map(b => (
+                    <li class="text-sm text-slate-600 dark:text-slate-400 flex gap-2">
+                      <span class="text-teal-400 mt-1.5 shrink-0">›</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ── Publications ───────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading
+          title="Publications"
+          as="h2"
+          action={{ label: 'Full list', href: '/publications' }}
+        />
+        <p class="text-sm text-slate-500 dark:text-slate-400 -mt-4 mb-6">
+          See the <a href="/publications" class="text-teal-600 dark:text-teal-400 hover:underline">Publications page</a> for abstracts, BibTeX, and download links.
+        </p>
+      </section>
+
+      <!-- ── Awards ─────────────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Awards &amp; Honours" as="h2" />
+        <div class="space-y-3">
+          {cvData.awards.map(award => (
+            <div class="flex gap-6 items-baseline border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0">
+              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-20 text-right">
+                {award.year}
+              </span>
+              <div>
+                <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{award.title}</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400"> &middot; {award.body}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ── Skills ─────────────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Skills" as="h2" />
+        <dl class="grid sm:grid-cols-2 gap-x-12 gap-y-6">
+          {Object.entries(cvData.skills).map(([category, items]) => (
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+                {category}
+              </dt>
+              <dd class="flex flex-wrap gap-1.5">
+                {items.map(item => <Badge text={item} variant="tag" />)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- ── Teaching ───────────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Teaching" as="h2" />
+        <div class="space-y-3">
+          {cvData.teaching.map(t => (
+            <div class="flex gap-6 items-baseline border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0">
+              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-20 text-right">
+                {t.year}
+              </span>
+              <div>
+                <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{t.role}</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400"> &middot; {t.course}</span>
+                <span class="text-sm text-slate-400 dark:text-slate-500"> &middot; {t.institution}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ── Service ────────────────────────────────────────────────────────── -->
+      <section>
+        <SectionHeading title="Academic Service" as="h2" />
+        <ul class="space-y-1.5">
+          {cvData.service.map(s => (
+            <li class="text-sm text-slate-600 dark:text-slate-400 flex gap-2">
+              <span class="text-teal-400 mt-1.5 shrink-0">›</span>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>

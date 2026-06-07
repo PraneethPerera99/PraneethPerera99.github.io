@@ -1,0 +1,157 @@
+---
+import Badge from './Badge.astro';
+import LinkButton from './LinkButton.astro';
+
+interface Links {
+  pdf?: string;
+  acm?: string;
+  arxiv?: string;
+  video?: string;
+  slides?: string;
+  code?: string;
+  project?: string;
+  supplementary?: string;
+}
+
+interface Props {
+  title: string;
+  authors: string[];
+  year: number;
+  venue: string;
+  venueShort: string;
+  type: string;
+  abstract?: string;
+  award?: string;
+  links: Links;
+  bibtex?: string;
+  compact?: boolean;
+}
+
+const {
+  title, authors, year, venue, venueShort,
+  abstract, award, links, bibtex, compact = false,
+} = Astro.props;
+
+const SELF = 'Praneeth Perera';
+
+const linkDefs: { key: keyof Links; label: string; icon: 'paper' | 'video' | 'supplementary' | 'github' | 'demo' | 'slides' | 'arxiv' | 'acm' | 'code' | 'external' }[] = [
+  { key: 'pdf',           label: 'PDF',           icon: 'paper'   },
+  { key: 'acm',           label: 'ACM DL',        icon: 'acm'     },
+  { key: 'arxiv',         label: 'arXiv',         icon: 'arxiv'   },
+  { key: 'video',         label: 'Video',         icon: 'video'   },
+  { key: 'slides',        label: 'Slides',        icon: 'slides'  },
+  { key: 'code',          label: 'Code',          icon: 'code'    },
+  { key: 'project',       label: 'Project',       icon: 'external'},
+  { key: 'supplementary', label: 'Supplementary', icon: 'supplementary'},
+];
+
+const activeLinks = linkDefs.filter(({ key }) => links[key]);
+
+// Prefer ACM/PDF link for the title href
+const titleHref = links.acm ?? links.pdf ?? links.arxiv;
+---
+
+<div class:list={['group', compact ? '' : 'border-b border-slate-100 dark:border-slate-800 pb-6 last:border-0']}>
+  <div class="flex flex-col gap-2">
+    <!-- Badges row -->
+    {!compact && (
+      <div class="flex items-center gap-2 flex-wrap">
+        <Badge text={venueShort} variant="venue" />
+        {award && <Badge text={award} variant="award" />}
+      </div>
+    )}
+
+    <!-- Title -->
+    <h3 class:list={['font-semibold leading-snug text-slate-900 dark:text-slate-100', compact ? 'text-sm' : 'text-base']}>
+      {titleHref ? (
+        <a
+          href={titleHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+        >
+          {title}
+        </a>
+      ) : title}
+      {compact && award && (
+        <span class="ml-2 text-xs font-medium text-amber-600 dark:text-amber-400">
+          🏆 {award}
+        </span>
+      )}
+    </h3>
+
+    <!-- Authors -->
+    <p class:list={['leading-relaxed', compact ? 'text-xs text-slate-500 dark:text-slate-400' : 'text-sm text-slate-600 dark:text-slate-400']}>
+      {authors.map((a, i) => (
+        <span>
+          <span class:list={[a === SELF ? 'font-semibold text-slate-800 dark:text-slate-200 underline decoration-dotted' : '']}>
+            {a}
+          </span>
+          {i < authors.length - 1 && <span>,&nbsp;</span>}
+        </span>
+      ))}
+      {!compact && (
+        <span class="text-slate-400 dark:text-slate-500">
+          &nbsp;&middot;&nbsp;{venue}, {year}
+        </span>
+      )}
+      {compact && (
+        <span class="text-slate-400 dark:text-slate-500">
+          &nbsp;&middot;&nbsp;<em>{venueShort}</em>, {year}
+        </span>
+      )}
+    </p>
+
+    {!compact && (
+      <>
+        <!-- Abstract toggle -->
+        {abstract && (
+          <details class="group/abstract">
+            <summary class="cursor-pointer text-xs font-medium text-teal-600 dark:text-teal-400
+                           hover:text-teal-700 dark:hover:text-teal-300 transition-colors w-fit list-none">
+              <span class="group-open/abstract:hidden">Show abstract ↓</span>
+              <span class="hidden group-open/abstract:inline">Hide abstract ↑</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed
+                       border-l-2 border-teal-300 dark:border-teal-700 pl-4 italic">
+              {abstract}
+            </p>
+          </details>
+        )}
+
+        <!-- Direction links -->
+        <div class="flex flex-wrap items-center gap-2">
+          {activeLinks.map(({ key, label, icon }) => (
+            <LinkButton
+              href={links[key]!}
+              label={label}
+              icon={icon}
+              variant="outline"
+              external={!links[key]!.startsWith('/')}
+            />
+          ))}
+
+          <!-- BibTeX toggle -->
+          {bibtex && (
+            <details class="bibtex">
+              <summary>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+                             border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300
+                             hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500 dark:hover:text-teal-400
+                             bg-white dark:bg-transparent transition-all duration-150 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>
+                  BibTeX
+                </span>
+              </summary>
+              <div class="bibtex-body mt-3">
+                <pre class="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700
+                            rounded-lg p-4 overflow-x-auto text-slate-700 dark:text-slate-300 whitespace-pre font-mono
+                            leading-relaxed">{bibtex.trim()}</pre>
+              </div>
+            </details>
+          )}
+        </div>
+      </>
+    )}
+  </div>
+</div>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import PublicationItem from '@components/PublicationItem.astro';
+import { getCollection } from 'astro:content';
+
+const allPubs = await getCollection('publications');
+
+// Group by year, sort descending
+const byYear = allPubs.reduce<Record<number, typeof allPubs>>((acc, pub) => {
+  const y = pub.data.year;
+  if (!acc[y]) acc[y] = [];
+  acc[y].push(pub);
+  return acc;
+}, {});
+
+const years = Object.keys(byYear)
+  .map(Number)
+  .sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Publications"
+  description="Peer-reviewed publications by Praneeth Perera in HCI, electrical stimulation, and digital fabrication."
+>
+  <div class="container-content section">
+    <SectionHeading
+      title="Publications"
+      subtitle="Peer-reviewed conference papers and journal articles."
+    />
+
+    <div class="max-w-3xl space-y-14">
+      {years.map(year => (
+        <div>
+          <!-- Year header -->
+          <h2 class="text-sm font-mono font-bold text-slate-400 dark:text-slate-500 uppercase
+                     tracking-widest mb-6 flex items-center gap-3">
+            {year}
+            <span class="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
+          </h2>
+
+          <!-- Publications for this year -->
+          <div class="space-y-8">
+            {byYear[year]
+              .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0))
+              .map(pub => (
+                <PublicationItem
+                  title={pub.data.title}
+                  authors={pub.data.authors}
+                  year={pub.data.year}
+                  venue={pub.data.venue}
+                  venueShort={pub.data.venueShort}
+                  type={pub.data.type}
+                  abstract={pub.data.abstract}
+                  award={pub.data.award}
+                  links={pub.data.links}
+                  bibtex={pub.data.bibtex}
+                />
+              ))
+            }
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Note -->
+    <p class="mt-12 text-xs text-slate-400 dark:text-slate-500 max-w-3xl">
+      * indicates equal contribution.
+      <span class="underline decoration-dotted">Underlined</span> name = Praneeth Perera.
+      For a complete and up-to-date list, see
+      <a href="https://scholar.google.com/placeholder" target="_blank" rel="noopener noreferrer"
+         class="text-teal-600 dark:text-teal-400 hover:underline">Google Scholar</a>.
+    </p>
+  </div>
+</BaseLayout>

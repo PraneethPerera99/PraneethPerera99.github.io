@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Badge from '@components/Badge.astro';
+import LinkButton from '@components/LinkButton.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(project => ({
+    params: { slug: project.slug },
+    props:  { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+const linkDefs: { key: string; label: string; icon: 'paper' | 'video' | 'supplementary' | 'github' | 'demo' | 'slides' | 'arxiv' }[] = [
+  { key: 'paper',         label: 'Paper',         icon: 'paper'         },
+  { key: 'video',         label: 'Video',         icon: 'video'         },
+  { key: 'supplementary', label: 'Supplementary', icon: 'supplementary' },
+  { key: 'github',        label: 'Code',          icon: 'github'        },
+  { key: 'demo',          label: 'Demo',          icon: 'demo'          },
+  { key: 'slides',        label: 'Slides',        icon: 'slides'        },
+  { key: 'arxiv',         label: 'arXiv',         icon: 'arxiv'         },
+];
+
+const activeLinks = linkDefs.filter(({ key }) => data.links[key as keyof typeof data.links]);
+
+const SELF = 'Praneeth Perera';
+---
+
+<BaseLayout title={data.title} description={data.description} ogImage={data.teaser}>
+  <!-- Back link -->
+  <div class="container-content pt-8">
+    <a
+      href="/projects"
+      class="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400
+             hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      All projects
+    </a>
+  </div>
+
+  <!-- Teaser image -->
+  <div class="container-content mt-6">
+    <div class="rounded-2xl overflow-hidden aspect-video bg-slate-100 dark:bg-slate-800 shadow-md">
+      <img
+        src={data.teaser}
+        alt={`Teaser for ${data.title}`}
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="container-content mt-8">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <!-- Venue + year badges -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <Badge text={data.venueShort} variant="venue" />
+        <Badge text={String(data.year)} variant="year" />
+        {data.tags.map(tag => <Badge text={tag} variant="tag" />)}
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-snug">
+        {data.title}
+      </h1>
+
+      <!-- Authors -->
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        {data.authors.map((a, i) => (
+          <span>
+            <span class:list={[a === SELF ? 'font-semibold text-slate-800 dark:text-slate-200 underline decoration-dotted' : '']}>
+              {a}
+            </span>
+            {i < data.authors.length - 1 && <span>,&nbsp;</span>}
+          </span>
+        ))}
+      </p>
+
+      <p class="text-sm text-slate-500 dark:text-slate-400 italic">{data.venue}</p>
+
+      <!-- Direction links bar -->
+      {activeLinks.length > 0 && (
+        <div class="flex flex-wrap gap-2 pt-2">
+          {activeLinks.map(({ key, label, icon }) => (
+            <LinkButton
+              href={data.links[key as keyof typeof data.links]!}
+              label={label}
+              icon={icon}
+              variant="solid"
+            />
+          ))}
+        </div>
+      )}
+
+      <!-- Abstract / description -->
+      <blockquote class="border-l-4 border-teal-400 dark:border-teal-600 pl-4 py-1
+                         text-slate-600 dark:text-slate-400 italic text-sm leading-relaxed">
+        {data.description}
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- MDX body -->
+  <div class="container-content mt-10 pb-20">
+    <article class="max-w-3xl mx-auto prose prose-slate dark:prose-invert
+                    prose-headings:font-semibold prose-headings:tracking-tight
+                    prose-a:text-teal-600 dark:prose-a:text-teal-400
+                    prose-code:text-teal-700 dark:prose-code:text-teal-300
+                    prose-code:bg-slate-100 dark:prose-code:bg-slate-800
+                    prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+                    prose-table:text-sm">
+      <Content />
+    </article>
+  </div>
+</BaseLayout>

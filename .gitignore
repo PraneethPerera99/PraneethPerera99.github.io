@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+
+# Environment variables — never commit secrets
+.env
+.env.*
+!.env.example
+
+# Astro cache
+.astro/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ── This file is intentionally excluded from the repo ──────────────────────
+# It contains instructions for managing the site; keep it local only.
+README.md
+.claude/settings.json

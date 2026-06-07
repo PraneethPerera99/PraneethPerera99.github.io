@@ -1,0 +1,20 @@
+---
+interface Props {
+  text: string;
+  variant?: 'venue' | 'tag' | 'award' | 'year' | 'type';
+}
+
+const { text, variant = 'tag' } = Astro.props;
+
+const styles: Record<string, string> = {
+  venue: 'bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-900/30 dark:text-teal-300 dark:border-teal-800',
+  tag:   'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
+  award: 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800',
+  year:  'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-500 font-mono',
+  type:  'bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800',
+};
+---
+
+<span class:list={['inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium', styles[variant]]}>
+  {text}
+</span>
