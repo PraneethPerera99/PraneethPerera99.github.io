@@ -44,7 +44,7 @@ const publications = defineCollection({
     featured:   z.boolean().default(false),
     links: z.object({
       pdf:     z.string().optional(),
-      acm:     z.string().optional(),
+      doi:     z.string().optional(),
       arxiv:   z.string().optional(),
       video:   z.string().optional(),
       slides:  z.string().optional(),

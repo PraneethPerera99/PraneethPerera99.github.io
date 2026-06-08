@@ -20,14 +20,20 @@ tags:
   - "Fabrication"
 featured: false
 links: {
-  pdf: "https://www.mdpi.com/1424-8220/23/11/5175"
+  doi: "https://www.mdpi.com/1424-8220/23/11/5175"
 }
 bibtex: |
-  @article{tong2023eegelec,
-    author    = {Tong, Adele and Perera, Praneeth Bimsara and Sarsenbayeva, Zhanna and McEwan, Alistair and {De Silva}, Anjula C. and Withana, Anusha},
-    title     = {Fully 3D-Printed Dry {EEG} Electrodes},
-    journal   = {MDPI Sensors},
-    year      = {2023},
-    publisher = {MDPI}
+  @Article{tong2023elec,
+  AUTHOR = {Tong, Adele and Perera, Praneeth and Sarsenbayeva, Zhanna and McEwan, Alistair and De Silva, Anjula C. and Withana, Anusha},
+  TITLE = {Fully 3D-Printed Dry EEG Electrodes},
+  JOURNAL = {Sensors},
+  VOLUME = {23},
+  YEAR = {2023},
+  NUMBER = {11},
+  ARTICLE-NUMBER = {5175},
+  URL = {https://www.mdpi.com/1424-8220/23/11/5175},
+  PubMedID = {37299902},
+  ISSN = {1424-8220},
+  DOI = {10.3390/s23115175}
   }
 ---

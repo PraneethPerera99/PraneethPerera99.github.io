@@ -18,10 +18,10 @@ tags:
   - "HCI"
 featured: false
 links: 
-  acm: "https://doi.org/10.1145/3544548.3580958"
+  doi: "https://doi.org/10.1145/3544548.3580958"
   video: "https://www.youtube.com/watch?v=7I2-BW2N5rY"
 bibtex: |
-  @inproceedings{10.1145/3544548.3580958,
+  @inproceedings{gough2023design,
   author = {Gough, Phillip and Perera, Praneeth Bimsara and Kertesz, Michael A. and Withana, Anusha},
   title = {Design, Mould, Grow!: A Fabrication Pipeline for Growing 3D Designs Using Myco-Materials},
   year = {2023},

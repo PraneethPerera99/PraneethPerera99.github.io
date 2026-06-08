@@ -4,7 +4,7 @@ import LinkButton from './LinkButton.astro';
 
 interface Links {
   pdf?: string;
-  acm?: string;
+  doi?: string;
   arxiv?: string;
   video?: string;
   slides?: string;
@@ -34,9 +34,9 @@ const {
 
 const SELF = 'Praneeth Bimsara Perera';
 
-const linkDefs: { key: keyof Links; label: string; icon: 'paper' | 'video' | 'supplementary' | 'github' | 'demo' | 'slides' | 'arxiv' | 'acm' | 'code' | 'external' }[] = [
+const linkDefs: { key: keyof Links; label: string; icon: 'paper' | 'video' | 'supplementary' | 'github' | 'demo' | 'slides' | 'arxiv' | 'doi' | 'code' | 'external' }[] = [
   { key: 'pdf',           label: 'PDF',           icon: 'paper'   },
-  { key: 'acm',           label: 'ACM DL',        icon: 'acm'     },
+  { key: 'doi',           label: 'DOI',           icon: 'doi'     },
   { key: 'arxiv',         label: 'arXiv',         icon: 'arxiv'   },
   { key: 'video',         label: 'Video',         icon: 'video'   },
   { key: 'slides',        label: 'Slides',        icon: 'slides'  },
@@ -47,8 +47,7 @@ const linkDefs: { key: keyof Links; label: string; icon: 'paper' | 'video' | 'su
 
 const activeLinks = linkDefs.filter(({ key }) => links[key]);
 
-// Prefer ACM/PDF link for the title href
-const titleHref = links.acm ?? links.pdf ?? links.arxiv;
+const titleHref = links.doi ?? links.pdf ?? links.arxiv;
 ---
 
 <div class:list={['group', compact ? '' : 'border-b border-slate-100 dark:border-slate-800 pb-6 last:border-0']}>
