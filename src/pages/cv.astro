@@ -45,8 +45,8 @@ import { cvData } from '@data/cv';
         <div class="space-y-6">
           {cvData.education.map(edu => (
             <div class="flex gap-6">
-              <div class="shrink-0 text-right w-20">
-                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+              <div class="shrink-0 text-right w-32">
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap">
                   {edu.start}–{edu.end}
                 </span>
               </div>
@@ -66,7 +66,7 @@ import { cvData } from '@data/cv';
         <div class="space-y-6">
           {cvData.experience.map(exp => (
             <div class="flex gap-6">
-              <div class="shrink-0 text-right w-20">
+              <div class="shrink-0 text-right w-32">
                 <span class="text-xs font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap">
                   {exp.start}–{exp.end}
                 </span>
@@ -106,8 +106,8 @@ import { cvData } from '@data/cv';
         <div class="space-y-6">
           {cvData.talks.map(talk => (
             <div class="flex gap-6">
-              <div class="shrink-0 text-right w-20">
-                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+              <div class="shrink-0 text-right w-32">
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap">
                   {talk.date}
                 </span>
               </div>
@@ -128,7 +128,7 @@ import { cvData } from '@data/cv';
         <div class="space-y-3">
           {cvData.awards.map(award => (
             <div class="flex gap-6 items-baseline border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0">
-              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-20 text-right">
+              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-32 text-right">
                 {award.year}
               </span>
               <div>
@@ -157,28 +157,9 @@ import { cvData } from '@data/cv';
         </dl>
       </section>
 
-      <!-- ── Teaching ───────────────────────────────────────────────────────── -->
+<!-- ── Service ────────────────────────────────────────────────────────── -->
       <section>
-        <SectionHeading title="Teaching" as="h2" />
-        <div class="space-y-3">
-          {cvData.teaching.map(t => (
-            <div class="flex gap-6 items-baseline border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0">
-              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-20 text-right">
-                {t.year}
-              </span>
-              <div>
-                <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{t.role}</span>
-                <span class="text-sm text-slate-500 dark:text-slate-400"> &middot; {t.course}</span>
-                <span class="text-sm text-slate-400 dark:text-slate-500"> &middot; {t.institution}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- ── Service ────────────────────────────────────────────────────────── -->
-      <section>
-        <SectionHeading title="Academic Service" as="h2" />
+        <SectionHeading title="Service" as="h2" />
         <ul class="space-y-1.5">
           {cvData.service.map(s => (
             <li class="text-sm text-slate-600 dark:text-slate-400 flex gap-2">
