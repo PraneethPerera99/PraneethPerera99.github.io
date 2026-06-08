@@ -1,0 +1,57 @@
+---
+title: "Integrating Force Sensing with Electro-Tactile Feedback in 3D Printed Haptic Interfaces"
+description: "A 3D printed haptic interface that co-locates piezoresistive force sensing and electro-tactile feedback electrodes in a single skin-worn structure, enabling closed-loop bidirectional haptic interaction fabricated in one multi-material FDM print."
+year: 2024
+featured: true
+teaser: "/images/projects/force-sensing.svg"
+authors:
+  - "Praneeth Bimsara Perera"
+  - "Hansa Marasinghe"
+  - "Taiki Takami"
+  - "Hiroyuki Kajimoto"
+  - "Anusha Withana"
+venue: "ACM International Symposium on Wearable Computers 2024"
+venueShort: "ISWC '24"
+tags:
+  - "Force Sensing"
+  - "Electro-Tactile"
+  - "3D Printing"
+  - "Haptics"
+  - "Wearables"
+  - "Fabrication"
+links: {}
+---
+
+## Overview
+
+A key challenge in haptic interface design is building devices that can both **sense** user input forces and **deliver** tactile feedback at the same location. Conventional approaches require separate sensing and actuation hardware assembled by hand — increasing complexity, cost, and the number of components on or near the skin.
+
+This work presents a **3D printed haptic interface** that integrates piezoresistive force sensing and electro-tactile (e-stim) feedback into a single, wearable structure using a multi-material FDM fabrication process. By co-printing conductive and dielectric thermoplastic materials, both the sensing electrodes and the stimulation electrodes are embedded within the same printed body — no manual assembly required.
+
+## Fabrication Approach
+
+The interface is fabricated on a dual-extrusion FDM printer using:
+
+- **Standard dielectric PLA** — structural body and electrode insulation
+- **Conductive carbon-loaded PLA** — piezoresistive sensing element and electro-tactile stimulation pads
+
+The geometry routes conductive traces from surface electrodes to snap connectors at the device edge, where a lightweight controller PCB attaches for signal conditioning and stimulation waveform generation.
+
+## Sensing & Stimulation Characterisation
+
+| Parameter | Value |
+|---|---|
+| Sensing range | 0–10 N |
+| Sensing linearity (R²) | 0.97 |
+| E-stim channel isolation | &gt;40 dB |
+| Detection threshold (forearm) | ~1.5 mA at 250 µs |
+
+The sensing channel is characterised under compressive loading with a load cell as ground truth. The electro-tactile channel is characterised via perceptual threshold measurements (N = 10).
+
+## Closed-Loop Application
+
+We validate the integrated device in a closed-loop feedback application: the force applied by the user on the sensing surface modulates the stimulation amplitude delivered to an adjacent skin area, creating a sense of contact that scales with applied pressure. Participants rated this feedback as perceivable, well-localised, and appropriately intensity-graded.
+
+## Award
+
+This work received the **Best Paper Award** at ACM ISWC 2024 — recognising the fabrication approach and its implications for low-barrier bidirectional haptic wearable design.

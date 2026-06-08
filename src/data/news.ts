@@ -7,26 +7,26 @@ export interface NewsEntry {
 // Add new entries at the TOP (most recent first).
 export const news: NewsEntry[] = [
   {
-    date: '2024-05-15',
-    text: 'TactilePrint received a Best Paper Honourable Mention at ACM CHI 2024 in Honolulu, Hawaiʻi.',
-    link: '/projects/haptic-display',
+    date: '2026-05-01',
+    text: 'TactDeform presented at ACM CHI 2026 — spatial tactile feedback inspired by finger pad deformation.',
+    link: '/projects/tactdeform',
   },
   {
-    date: '2024-02-01',
-    text: 'Started my PhD at the School of Computer Science, The University of Sydney.',
+    date: '2025-10-26',
+    text: 'eTactileKit presented at ACM UIST 2025 in Busan, South Korea and received an Honourable Mention award.',
+    link: '/projects/etactilekit',
   },
   {
-    date: '2024-01-10',
-    text: 'Awarded the University of Sydney International Research Scholarship (USIRS) for PhD studies.',
+    date: '2025-10-01',
+    text: 'Invited talk at the University of Electro-Communications, Tokyo — democratising electro-tactile interfaces.',
   },
   {
-    date: '2023-10-22',
-    text: 'Presented SkinCircuit at ACM UIST 2023 in San Francisco, California.',
-    link: '/projects/estim-controller',
+    date: '2024-10-05',
+    text: 'Best Paper Award at ACM ISWC 2024 for integrating force sensing with electro-tactile feedback in 3D printed haptic interfaces.',
+    link: '/projects/force-sensing',
   },
   {
-    date: '2023-04-25',
-    text: 'Presented ElastoStim at ACM CHI 2023 in Hamburg, Germany.',
-    link: '/projects/smart-textile',
+    date: '2024-03-01',
+    text: 'Started PhD in Computer Science at the University of Sydney, supervised by A/Prof. Anusha Withana.',
   },
 ];

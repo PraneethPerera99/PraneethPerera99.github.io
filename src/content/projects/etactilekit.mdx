@@ -1,0 +1,51 @@
+---
+title: "eTactileKit: A Toolkit for Design Exploration and Rapid Prototyping of Electro-Tactile Interfaces"
+description: "An open-source toolkit that democratises the design and rapid prototyping of electro-tactile interfaces — combining a multi-channel stimulator board, fabrication-ready electrode designs, and parameter-exploration software into one integrated platform."
+year: 2025
+featured: true
+teaser: "/images/projects/etactilekit.svg"
+authors:
+  - "Praneeth Bimsara Perera"
+  - "Ravindu Madhushan Pushpakumara"
+  - "Hiroyuki Kajimoto"
+  - "Arata Jingu"
+  - "Jürgen Steimle"
+  - "Anusha Withana"
+venue: "ACM Symposium on User Interface Software and Technology 2025"
+venueShort: "UIST '25"
+tags:
+  - "Electro-Tactile"
+  - "Haptics"
+  - "Toolkit"
+  - "Open Source"
+  - "Rapid Prototyping"
+  - "HCI"
+links: {}
+---
+
+## Overview
+
+Electro-tactile (e-tactile) interfaces use small electrical currents delivered through the skin to create tactile sensations — enabling touch feedback for prosthetics, VR, remote manipulation, and assistive devices. Despite this potential, building even a basic e-tactile prototype demands expertise across analog circuit design, electrode fabrication, stimulation parameter tuning, and safety considerations. These barriers restrict the modality to a small community of specialists.
+
+**eTactileKit** is an open-source, end-to-end toolkit designed to remove these barriers and make electro-tactile interface design accessible to a wider community of HCI researchers, interaction designers, and developers.
+
+## Toolkit Components
+
+eTactileKit comprises three tightly integrated layers:
+
+### 1. Hardware — Multi-Channel Stimulator Board
+A compact, safe, USB-powered stimulator board with configurable constant-current sources across multiple independent channels. Each channel supports independent amplitude, pulse width, and frequency control. The board is designed to operate within established e-stim safety limits, with hardware-enforced charge balancing and current limiting.
+
+### 2. Electrode Library
+A curated collection of electrode designs in multiple form factors — adhesive patch, textile-integrated, and 3D-printed — covering common body sites (forearm, fingertip, palm, back of hand). Each design is fabrication-ready with instructions for commodity tools. Electrode geometries are parameterised to allow customisation for different body geometries and application contexts.
+
+### 3. Software — Parameter Explorer & Pattern Authoring Tool
+A cross-platform desktop application for live parameter exploration (amplitude, frequency, pulse width, channel sequencing) and tactile pattern design. The tool includes a body-map visualisation for mapping stimulation patterns to electrode arrays, and exports configurations for use in standalone applications.
+
+## Recognition
+
+eTactileKit received an **Honourable Mention** at ACM UIST 2025 — recognising its contribution to democratising electro-tactile interaction research.
+
+## Open Source
+
+All hardware design files (PCB Gerbers, BOM), electrode templates, and software source code are being released as open-source. Links will be added when the full release is published alongside the paper.
