@@ -20,9 +20,9 @@ tags:
   - "Wearables"
   - "HCI"
 featured: false
-links: {
+links:
   doi: "https://doi.org/10.1145/3678543"
-}
+  code: "https://github.com/aid-lab-org/IrOnTex-DesignTool"
 bibtex: |
   @article{yu2024irontex,
     author = {Yu, Jiakun and Kuruppu, Supun and Fernando, Biyon and Perera, Praneeth Bimsara and Sugiura, Yuta and Subramanian, Sriram and Withana, Anusha},

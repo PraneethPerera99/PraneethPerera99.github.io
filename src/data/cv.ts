@@ -78,12 +78,12 @@ export const cvData = {
     {
       year: '2025',
       title: 'Honourable Mention',
-      body: 'ACM UIST 2025 — eTactileKit',
+      body: 'ACM UIST 2025 - eTactileKit',
     },
     {
       year: '2024',
       title: 'Best Paper Award',
-      body: 'ACM ISWC 2024 — Integrating Force Sensing with Electro-Tactile Feedback',
+      body: 'ACM ISWC 2024 - Integrating Force Sensing with Electro-Tactile Feedback',
     },
     {
       year: '2022',
@@ -128,15 +128,6 @@ export const cvData = {
       'Embedded Systems',
     ],
   },
-
-  teaching: [
-    {
-      role: 'Tutor',
-      course: 'COMP5047 / COMP4447 — Pervasive Computing',
-      institution: 'The University of Sydney',
-      year: '2024-Present',
-    },
-  ],
 
   service: [
     'Reviewer — ACM IMWUT 2026',

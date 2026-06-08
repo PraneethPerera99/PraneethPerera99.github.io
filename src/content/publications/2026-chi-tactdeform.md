@@ -18,9 +18,9 @@ tags:
   - "3D Interaction"
   - "HCI"
 featured: true
-links: {
+links: 
   doi: "https://doi.org/10.1145/3772318.3791699"
-}
+  code: "https://github.com/aid-lab-org/TactDeform"
 bibtex: |
   @inproceedings{dong2026tactdeform,
     author = {Dong, Yihao and Perera, Praneeth Bimsara and Lin, Chin-Teng and Jin, Craig T and Withana, Anusha},
