@@ -134,7 +134,7 @@ export const cvData = {
       role: 'Tutor',
       course: 'COMP5047 / COMP4447 — Pervasive Computing',
       institution: 'The University of Sydney',
-      year: '2024–Present',
+      year: '2024-Present',
     },
   ],
 
